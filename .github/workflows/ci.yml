@@ -2,38 +2,19 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [main]
   pull_request:
-    branches: [master, main]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Format Check
-        run: pnpm exec prettier --check .
-
-      - name: Type Check
-        run: pnpm check
-
-      - name: Build
-        run: pnpm build
+      - uses: actions/checkout@v4
+      - name: Placeholder files present
+        run: test -s public/index.html && test -s public/404.html && test -s public/fonts/outfit-latin-900-normal.woff2
+      - name: No external requests
+        run: "! grep -E '(src|href)=\"https?://' public/index.html | grep -v -E 'linkedin.com/in/russellbrenner|github.com/russellbrenner'"

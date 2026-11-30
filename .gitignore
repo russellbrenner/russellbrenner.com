@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local-only drafts and editor state (never published)
+site/
+.obsidian/
